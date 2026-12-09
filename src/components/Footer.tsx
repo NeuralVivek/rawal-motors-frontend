@@ -70,7 +70,10 @@ export function Footer() {
             </div>
             <div className="flex items-start gap-2.5">
               <MapPin className="w-4 h-4 text-[#EA580C] shrink-0 mt-0.5" />
-              <span>{settings?.address || 'Mayapuri Industrial Area Phase II, New Delhi'}</span>
+              <span>
+                {settings?.address ||
+                  'Shop No.70-c, H Block, Bm Gupta Hospital, Sanatan Dharma Mandir Market, Uttam Nagar, Delhi-110059'}
+              </span>
             </div>
           </div>
         </div>
