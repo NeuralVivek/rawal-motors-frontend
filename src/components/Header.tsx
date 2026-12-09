@@ -83,6 +83,7 @@ export function Header() {
                     }}
                     className="flex items-center gap-2 text-left rounded-full py-1 px-2 hover:bg-white/80 transition-colors cursor-pointer"
                     aria-expanded={locOpen}
+                    suppressHydrationWarning
                   >
                     <span className="w-8 h-8 rounded-full bg-white shadow-sm flex items-center justify-center shrink-0">
                       <MapPin className="w-4 h-4 text-[#EA580C]" />
