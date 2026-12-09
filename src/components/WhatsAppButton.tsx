@@ -6,7 +6,7 @@ import { buildWhatsAppUrl } from '../lib/utils.ts';
 export function WhatsAppButton() {
   const { settings } = useSite();
   const href = buildWhatsAppUrl(
-    settings?.whatsappNumber || '919811045290',
+    settings?.whatsappNumber || '919813750000',
     `Hello ${settings?.brandName || 'Rawal Motor'}, I need assistance with luxury car spare parts / scrap purchase.`
   );
 

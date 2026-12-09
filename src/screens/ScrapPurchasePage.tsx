@@ -44,7 +44,7 @@ export function ScrapPurchasePage() {
   };
 
   const whatsappUrl = buildWhatsAppUrl(
-    settings?.whatsappNumber || '919811045290',
+    settings?.whatsappNumber || '919813750000',
     `Hi ${settings?.brandName || 'Rawal Motor'}, I want a scrap purchase quote for my ${carBrand} ${carModel} ${carYear}.`
   );
 

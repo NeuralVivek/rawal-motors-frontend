@@ -15,7 +15,7 @@ interface ProductCardProps {
 export function ProductCard({ product, index = 0 }: ProductCardProps) {
   const { settings } = useSite();
   const whatsappHref = buildWhatsAppUrl(
-    settings?.whatsappNumber || '919811045290',
+    settings?.whatsappNumber || '919813750000',
     `Hello ${settings?.brandName || 'Rawal Motor'}, I would like an enquiry for: ${product.name} (${product.condition.toUpperCase()}) - OEM: ${product.oemPartNumber || 'N/A'}`
   );
 

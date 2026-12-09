@@ -10,3 +10,5 @@ build/
 .vercel/
 coverage/
 *.log
+.vercel
+.env*

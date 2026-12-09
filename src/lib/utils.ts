@@ -12,7 +12,7 @@ export function isSafeMediaUrl(url?: string): string {
 }
 
 export function buildWhatsAppUrl(whatsappNumber: string, message: string): string {
-  const digits = whatsappNumber.replace(/\D/g, '') || '919811045290';
+  const digits = whatsappNumber.replace(/\D/g, '') || '919813750000';
   return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }
 

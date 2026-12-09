@@ -50,7 +50,7 @@ export function EnquiryModal({ product, onClose }: EnquiryModalProps) {
 
   const whatsappUrl = product
     ? buildWhatsAppUrl(
-        settings?.whatsappNumber || '919811045290',
+        settings?.whatsappNumber || '919813750000',
         `Hi ${settings?.brandName || 'Rawal Motor'}, I am enquiring about ${product.name} (OEM: ${product.oemPartNumber || 'N/A'}) for ${carBrand || 'my luxury car'} ${carModel} ${carYear}.`
       )
     : '#';

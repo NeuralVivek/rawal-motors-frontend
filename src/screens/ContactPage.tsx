@@ -44,7 +44,7 @@ export function ContactPage() {
   };
 
   const whatsappUrl = buildWhatsAppUrl(
-    settings?.whatsappNumber || '919811045290',
+    settings?.whatsappNumber || '919813750000',
     `Hello ${settings?.brandName || 'Rawal Motor'}, I would like to speak with the spare parts desk.`
   );
 

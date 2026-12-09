@@ -71,7 +71,7 @@ export function CategoryDetailPage() {
   const otherCategories = categories.filter((c) => c.id !== category.id).slice(0, 4);
 
   const whatsappUrl = buildWhatsAppUrl(
-    settings?.whatsappNumber || '919811045290',
+    settings?.whatsappNumber || '919813750000',
     `Hello ${settings?.brandName || 'Rawal Motor'}, I need ${category.name} (${conditionPref})${carBrand ? ` for ${carBrand} ${carModel} ${carYear}` : ' for my luxury car'}.`
   );
 

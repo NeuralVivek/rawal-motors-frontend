@@ -62,7 +62,7 @@ export function Footer() {
             <p className="text-xs font-semibold text-white">Direct Desk</p>
             <div className="flex items-start gap-2.5">
               <Phone className="w-4 h-4 text-[#EA580C] shrink-0 mt-0.5" />
-              <span>{settings?.contactPhone || '+91 98110 45290'}</span>
+              <span>{settings?.contactPhone || '9813750000'}</span>
             </div>
             <div className="flex items-start gap-2.5">
               <Mail className="w-4 h-4 text-[#EA580C] shrink-0 mt-0.5" />

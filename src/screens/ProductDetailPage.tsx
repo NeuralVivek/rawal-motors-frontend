@@ -33,7 +33,7 @@ export function ProductDetailPage() {
   }
 
   const whatsappUrl = buildWhatsAppUrl(
-    settings?.whatsappNumber || '919811045290',
+    settings?.whatsappNumber || '919813750000',
     `Hello ${settings?.brandName || 'Rawal Motor'}, I want to enquire about ${product.name} (OEM: ${product.oemPartNumber || 'N/A'}).`
   );
 
