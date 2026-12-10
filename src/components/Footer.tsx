@@ -72,7 +72,7 @@ export function Footer() {
               <MapPin className="w-4 h-4 text-[#EA580C] shrink-0 mt-0.5" />
               <span>
                 {settings?.address ||
-                  'Shop No.70-c, H Block, Bm Gupta Hospital, Sanatan Dharma Mandir Market, Uttam Nagar, Delhi-110059'}
+                  'Shop no.17, Mayapuri Industrial Area Phase II, Mayapuri, New Delhi, Delhi, 110064'}
               </span>
             </div>
           </div>
