@@ -50,7 +50,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/products',
     '/new-parts',
     '/used-parts',
-    '/scrap-purchase',
+    '/scrap-sell',
     '/contact',
   ];
 

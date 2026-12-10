@@ -3,8 +3,25 @@ import { Link } from 'react-router-dom';
 import { useSite } from '../context/SiteContext.tsx';
 import { SafeImage } from './SafeImage.tsx';
 
+function getSocialProfileHref(href: string | undefined, domains: string[]): string | undefined {
+  if (!href) return undefined;
+
+  try {
+    const url = new URL(href);
+    const isKnownHost = domains.some(
+      (domain) => url.hostname === domain || url.hostname.endsWith(`.${domain}`)
+    );
+    return url.protocol === 'https:' && isKnownHost && url.pathname !== '/' ? href : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 export function Footer() {
   const { settings } = useSite();
+  const instagramUrl = getSocialProfileHref(settings?.socialLinks.instagram, ['instagram.com']);
+  const facebookUrl = getSocialProfileHref(settings?.socialLinks.facebook, ['facebook.com']);
+  const youtubeUrl = getSocialProfileHref(settings?.socialLinks.youtube, ['youtube.com', 'youtu.be']);
 
   return (
     <footer className="bg-[#141619] text-[#E2E8F0] pt-12 pb-8 mt-8">
@@ -28,18 +45,18 @@ export function Footer() {
               Specialist source for genuine new OEM spare parts, diagnostic-verified used luxury components, and luxury car scrap purchase.
             </p>
             <div className="flex items-center gap-4 pt-2 text-xs text-[#CBD5E1]">
-              {settings?.socialLinks.instagram && (
-                <a href={settings.socialLinks.instagram} target="_blank" rel="noopener noreferrer" className="hover:text-[#EA580C]">
+              {instagramUrl && (
+                <a href={instagramUrl} target="_blank" rel="noopener noreferrer" className="hover:text-[#EA580C]">
                   Instagram
                 </a>
               )}
-              {settings?.socialLinks.facebook && (
-                <a href={settings.socialLinks.facebook} target="_blank" rel="noopener noreferrer" className="hover:text-[#EA580C]">
+              {facebookUrl && (
+                <a href={facebookUrl} target="_blank" rel="noopener noreferrer" className="hover:text-[#EA580C]">
                   Facebook
                 </a>
               )}
-              {settings?.socialLinks.youtube && (
-                <a href={settings.socialLinks.youtube} target="_blank" rel="noopener noreferrer" className="hover:text-[#EA580C]">
+              {youtubeUrl && (
+                <a href={youtubeUrl} target="_blank" rel="noopener noreferrer" className="hover:text-[#EA580C]">
                   YouTube
                 </a>
               )}
@@ -52,7 +69,7 @@ export function Footer() {
               <li><Link to="/products" className="hover:text-white transition-colors">All Spare Parts</Link></li>
               <li><Link to="/used-parts" className="hover:text-white transition-colors">Used Luxury Parts</Link></li>
               <li><Link to="/new-parts" className="hover:text-white transition-colors">New OEM Parts</Link></li>
-              <li><Link to="/scrap-purchase" className="hover:text-white transition-colors">Luxury Car Scrap</Link></li>
+              <li><Link to="/scrap-sell" className="hover:text-white transition-colors">Luxury Car Scrap</Link></li>
               <li><Link to="/contact" className="hover:text-white transition-colors">Contact Us</Link></li>
               <li><Link to="/admin" className="hover:text-[#EA580C] transition-colors">Admin Dashboard</Link></li>
             </ul>

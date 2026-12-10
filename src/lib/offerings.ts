@@ -134,7 +134,7 @@ export const SERVICE_OFFERINGS: ServiceOffering[] = [
     coverage: 'Mercedes, BMW, Audi, Land Rover, Porsche, Jaguar, Volvo',
     warranty: 'Official Scrap & RC Deregistration Certificate',
     dispatchTime: '24-Hour Flatbed Recovery',
-    catalogueHref: '/scrap-purchase',
+    catalogueHref: '/scrap-sell',
     catalogueLabel: 'Open Full Scrap Form',
     highlights: [
       'Same-day valuation from photos and RC/VIN details',

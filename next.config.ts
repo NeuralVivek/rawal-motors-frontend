@@ -63,6 +63,16 @@ const nextConfig: NextConfig = {
         destination: '/contact',
         permanent: true,
       },
+      {
+        source: '/scrap-purchase',
+        destination: '/scrap-sell',
+        permanent: true,
+      },
+      {
+        source: '/car-scrap-buyers-in-delhi',
+        destination: '/scrap-sell',
+        permanent: true,
+      },
     ];
   },
 

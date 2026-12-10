@@ -78,7 +78,9 @@ function AnimatedMain({ siteOrigin }: { siteOrigin?: string }) {
         <Route path="/services/:slug" element={<ServiceDetailPage />} />
         <Route path="/used-parts" element={<UsedPartsPage />} />
         <Route path="/new-parts" element={<NewPartsPage />} />
-        <Route path="/scrap-purchase" element={<ScrapPurchasePage />} />
+        <Route path="/scrap-sell" element={<ScrapPurchasePage />} />
+        <Route path="/scrap-purchase" element={<Navigate to="/scrap-sell" replace />} />
+        <Route path="/car-scrap-buyers-in-delhi" element={<Navigate to="/scrap-sell" replace />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/admin" element={<AdminPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />

@@ -9,7 +9,7 @@ const NAV_ITEMS = [
   { label: 'Catalogue', to: '/products' },
   { label: 'Used Parts', to: '/used-parts' },
   { label: 'New Parts', to: '/new-parts' },
-  { label: 'Scrap Sell', to: '/scrap-purchase' },
+  { label: 'Scrap Sell', to: '/scrap-sell' },
   { label: 'Contact', to: '/contact' },
 ];
 

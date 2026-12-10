@@ -145,7 +145,7 @@ export function HomePage() {
             </div>
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <Link
-                to="/scrap-purchase"
+                to="/scrap-sell"
                 className="h-11 px-5 rounded-xl bg-[#F4F5F7] hover:bg-[#E2E8F0] text-sm font-medium text-[#141619] inline-flex items-center whitespace-nowrap"
               >
                 Sell Scrap Car

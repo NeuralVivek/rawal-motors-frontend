@@ -32,7 +32,7 @@ export const HOMEPAGE_SEO = {
 
 export function getSiteOrigin(): string | undefined {
   const configured = process.env.SITE_URL?.trim();
-  if (!configured) return undefined;
+  if (!configured) return 'https://rawalmotors.com';
 
   const url = new URL(configured);
   if (
@@ -101,12 +101,22 @@ export function getSeoRoute(
     title = `Used Luxury Car Spare Parts | ${brand}`;
     description = `Browse inspected used OEM luxury car parts with fitment support at ${brand}.`;
     breadcrumbs = [...breadcrumbs, { name: 'Used Parts', path }];
-  } else if (path === '/scrap-purchase') {
-    title = scrapSeo?.title || `Sell Luxury Scrap Car — Instant Valuation | ${brand}`;
-    description = scrapSeo?.description || `Request a luxury car scrap valuation from ${brand}.`;
-    keywords = scrapSeo?.keywords;
+  } else if (path === '/scrap-sell') {
+    title = 'Car Scrap Buyers in Delhi | Sell Your Old Car – Rawal Motors';
+    description =
+      'Looking for reliable car scrap buyers in Delhi? Contact Rawal Motors to request a quotation for old, accidental and damaged cars. Get in touch today.';
+    keywords =
+      'Car Scrap Buyers in Delhi, Car Scrap Buyer in Delhi, Old Car Scrap Buyers in Delhi, Scrap Car Buyers in Delhi, Car Scrap Purchase in Delhi';
+    canonicalPath = '/scrap-sell';
     service = SERVICE_OFFERINGS.find((item) => item.slug === 'buy-luxury-car-scrap');
-    breadcrumbs = [...breadcrumbs, { name: 'Scrap Purchase', path }];
+    breadcrumbs = [...breadcrumbs, { name: 'Car Scrap Buyers in Delhi', path: canonicalPath }];
+  } else if (path === '/scrap-purchase' || path === '/car-scrap-buyers-in-delhi') {
+    title = 'Car Scrap Buyers in Delhi | Sell Your Old Car – Rawal Motors';
+    description =
+      'Looking for reliable car scrap buyers in Delhi? Contact Rawal Motors to request a quotation for old, accidental and damaged cars. Get in touch today.';
+    canonicalPath = '/scrap-sell';
+    canonical = false;
+    indexable = false;
   } else if (path === '/contact') {
     title = `Contact ${brand}`;
     description = `Contact ${brand} for VIN-verified OEM compatibility, parts sourcing, or luxury vehicle enquiries.`;
@@ -299,6 +309,69 @@ export function buildPageStructuredData(
         ? { '@id': businessId }
         : { '@type': 'AutomotiveBusiness', name: siteData.settings.brandName },
       ...(siteData.settings.locations.length ? { areaServed: siteData.settings.locations } : {}),
+    });
+  }
+
+  if (route.canonicalPath === '/scrap-sell') {
+    schemas.push({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'Who are the car scrap buyers in Delhi?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text:
+              'Car scrap buyers in Delhi evaluate old, damaged, accidental and non-running vehicles before arranging collection or a suitable handover. Rawal Motors can help owners request a scrap quotation and understand the available next steps.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'How can I sell my old car for scrap in Delhi?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text:
+              'Submit the registration number, vehicle make and model, manufacturing year, condition and contact details through the enquiry form. The team can then contact you to discuss evaluation and collection.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'How is the scrap value of my car calculated?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text:
+              'Vehicle weight, make and model, manufacturing year, condition, metal market movements and reusable components can influence scrap value. A final offer should follow a suitable physical or documented evaluation.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Can I sell an accidental car for scrap?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text:
+              'Accidental vehicles may be considered for scrap purchase, subject to ownership documents and evaluation of the vehicle and reusable components.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'Do you accept non-running vehicles?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text:
+              'Non-running vehicles may be considered for scrap evaluation. Towing or recovery arrangements can be discussed before collection.',
+          },
+        },
+        {
+          '@type': 'Question',
+          name: 'What documents are required to scrap a car in Delhi?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text:
+              'Requirements vary by vehicle and facility. Proof of identity and ownership, the registration certificate and available insurance or pollution records may be required. Confirm the current checklist with the authorized facility or relevant transport authority.',
+          },
+        },
+      ],
     });
   }
 
