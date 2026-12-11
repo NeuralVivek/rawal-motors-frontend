@@ -1,6 +1,9 @@
 import type { Product, SiteBootstrapData } from '../src/types/index';
 import { CAR_OFFERINGS, SERVICE_OFFERINGS } from '../src/lib/offerings';
 import { isSafeMediaUrl } from '../src/lib/utils';
+import { GURUGRAM_SCRAP_FAQS } from '../src/lib/gurugramScrapFaq';
+import { NEARBY_SCRAP_FAQS } from '../src/lib/nearbyScrapFaq';
+import { ACCIDENT_CAR_SCRAP_FAQS } from '../src/lib/accidentCarScrapFaq';
 
 export type SeoSearchParams = Record<string, string | string[] | undefined>;
 
@@ -107,14 +110,34 @@ export function getSeoRoute(
       'Looking for reliable car scrap buyers in Delhi? Contact Rawal Motors to request a quotation for old, accidental and damaged cars. Get in touch today.';
     keywords =
       'Car Scrap Buyers in Delhi, Car Scrap Buyer in Delhi, Old Car Scrap Buyers in Delhi, Scrap Car Buyers in Delhi, Car Scrap Purchase in Delhi';
-    canonicalPath = '/scrap-sell';
+    canonicalPath = '/scrap-sell/';
     service = SERVICE_OFFERINGS.find((item) => item.slug === 'buy-luxury-car-scrap');
     breadcrumbs = [...breadcrumbs, { name: 'Car Scrap Buyers in Delhi', path: canonicalPath }];
+  } else if (path === '/car-scrap-buyers-in-gurugram') {
+    title = 'Car Scrap Buyers in Gurugram | Sell Old & Damaged Cars – Rawal Motors';
+    description =
+      'Looking for car scrap buyers in Gurugram? Contact Rawal Motors to sell old, damaged, accident and unwanted cars. Enquire today for vehicle evaluation.';
+    keywords =
+      'Car Scrap Buyers in Gurugram, Car Scrap Buyers in Gurgaon, Car Scrap Dealers in Gurugram, Old Car Scrap Buyers in Gurgaon, Sell Old Car for Scrap in Gurgaon, Luxury Car Scrap Buyers in Gurgaon, Accident Car Scrap Buyers in Gurgaon, Damaged Car Buyers in Gurugram, Scrap Car Buyers Near Me Gurgaon, Car Scrapping Services in Gurugram, Vehicle Scrap Dealers in Gurgaon';
+    canonicalPath = `${path}/`;
+    breadcrumbs = [...breadcrumbs, { name: 'Car Scrap Buyers in Gurugram', path: canonicalPath }];
+  } else if (path === '/scrap-car-buyers-near-me') {
+    title = 'Scrap Car Buyers Near Me | Sell Your Old Car – Rawal Motors';
+    description =
+      'Looking for scrap car buyers near you? Contact Rawal Motors to enquire about selling old, damaged, accident and unwanted cars. Get in touch today.';
+    canonicalPath = `${path}/`;
+    breadcrumbs = [...breadcrumbs, { name: 'Scrap Car Buyers Near Me', path: canonicalPath }];
+  } else if (path === '/accident-car-scrap-buyers') {
+    title = 'Accident Car Scrap Buyers | Sell Damaged & Accident Cars – Rawal Motors';
+    description =
+      'Looking for accident car scrap buyers? Contact Rawal Motors to enquire about selling an accident-damaged car. Share vehicle details for evaluation and next steps.';
+    canonicalPath = `${path}/`;
+    breadcrumbs = [...breadcrumbs, { name: 'Accident Car Scrap Buyers', path: canonicalPath }];
   } else if (path === '/scrap-purchase' || path === '/car-scrap-buyers-in-delhi') {
     title = 'Car Scrap Buyers in Delhi | Sell Your Old Car – Rawal Motors';
     description =
       'Looking for reliable car scrap buyers in Delhi? Contact Rawal Motors to request a quotation for old, accidental and damaged cars. Get in touch today.';
-    canonicalPath = '/scrap-sell';
+    canonicalPath = '/scrap-sell/';
     canonical = false;
     indexable = false;
   } else if (path === '/contact') {
@@ -312,7 +335,7 @@ export function buildPageStructuredData(
     });
   }
 
-  if (route.canonicalPath === '/scrap-sell') {
+  if (route.canonicalPath === '/scrap-sell/') {
     schemas.push({
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
@@ -372,6 +395,51 @@ export function buildPageStructuredData(
           },
         },
       ],
+    });
+  }
+
+  if (route.canonicalPath === '/car-scrap-buyers-in-gurugram/') {
+    schemas.push({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: GURUGRAM_SCRAP_FAQS.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer,
+        },
+      })),
+    });
+  }
+
+  if (route.canonicalPath === '/scrap-car-buyers-near-me/') {
+    schemas.push({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: NEARBY_SCRAP_FAQS.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer,
+        },
+      })),
+    });
+  }
+
+  if (route.canonicalPath === '/accident-car-scrap-buyers/') {
+    schemas.push({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: ACCIDENT_CAR_SCRAP_FAQS.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: faq.answer,
+        },
+      })),
     });
   }
 

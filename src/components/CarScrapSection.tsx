@@ -26,7 +26,7 @@ const SCRAP_CARDS: ScrapCardItem[] = [
     title: 'Instant Scrap Valuation',
     sublabel: '15 Year Old Dead & Accidental',
     tag: '24h',
-    to: '/scrap-sell',
+    to: '/scrap-sell/',
     image: '/src/assets/images/scrap_luxury_suv_1796144081930.jpg',
   },
 ];
@@ -46,7 +46,7 @@ export function CarScrapSection() {
             Sell Old & Damaged Luxury Cars
           </h2>
           <Link
-            to="/scrap-sell"
+            to="/scrap-sell/"
             className="text-sm font-medium text-[#EA580C] hover:text-[#C2410C] transition-colors whitespace-nowrap shrink-0"
           >
             Get Quote

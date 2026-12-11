@@ -1,5 +1,5 @@
 import { Mail, MapPin, Phone } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useSite } from '../context/SiteContext.tsx';
 import { SafeImage } from './SafeImage.tsx';
 
@@ -19,6 +19,11 @@ function getSocialProfileHref(href: string | undefined, domains: string[]): stri
 
 export function Footer() {
   const { settings } = useSite();
+  const location = useLocation();
+  const imageFreePath = location.pathname.replace(/\/+$/, '');
+  const isImageFreeLanding =
+    imageFreePath === '/scrap-car-buyers-near-me' ||
+    imageFreePath === '/accident-car-scrap-buyers';
   const instagramUrl = getSocialProfileHref(settings?.socialLinks.instagram, ['instagram.com']);
   const facebookUrl = getSocialProfileHref(settings?.socialLinks.facebook, ['facebook.com']);
   const youtubeUrl = getSocialProfileHref(settings?.socialLinks.youtube, ['youtube.com', 'youtu.be']);
@@ -29,15 +34,17 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/10">
           <div className="md:col-span-5 space-y-3">
             <div className="flex items-center gap-3.5">
-              <span className="w-16 h-14 sm:w-20 sm:h-16 rounded-2xl overflow-hidden bg-white ring-1 ring-white/15 shadow-md p-1.5 flex items-center justify-center shrink-0">
-                <SafeImage
-                  src={settings?.logoUrl || '/src/assets/images/rawal_motor_logo_1796135553516.jpg'}
-                  fallbackSrc="/src/assets/images/rawal_motor_logo_1796135553516.jpg"
-                  alt={settings?.brandName || 'Rawal Motor'}
-                  eager
-                  className="w-full h-full object-contain scale-[1.08]"
-                />
-              </span>
+              {!isImageFreeLanding && (
+                <span className="w-16 h-14 sm:w-20 sm:h-16 rounded-2xl overflow-hidden bg-white ring-1 ring-white/15 shadow-md p-1.5 flex items-center justify-center shrink-0">
+                  <SafeImage
+                    src={settings?.logoUrl || '/src/assets/images/rawal_motor_logo_1796135553516.jpg'}
+                    fallbackSrc="/src/assets/images/rawal_motor_logo_1796135553516.jpg"
+                    alt={settings?.brandName || 'Rawal Motor'}
+                    eager
+                    className="w-full h-full object-contain scale-[1.08]"
+                  />
+                </span>
+              )}
               <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight font-display">
                 {settings?.brandName || 'Rawal Motor'}
               </h3>
@@ -70,7 +77,7 @@ export function Footer() {
               <li><Link to="/products" className="hover:text-white transition-colors">All Spare Parts</Link></li>
               <li><Link to="/used-parts" className="hover:text-white transition-colors">Used Luxury Parts</Link></li>
               <li><Link to="/new-parts" className="hover:text-white transition-colors">New OEM Parts</Link></li>
-              <li><Link to="/scrap-sell" className="hover:text-white transition-colors">Luxury Car Scrap</Link></li>
+              <li><Link to="/scrap-sell/" className="hover:text-white transition-colors">Luxury Car Scrap</Link></li>
               <li><Link to="/contact" className="hover:text-white transition-colors">Contact Us</Link></li>
               <li><Link to="/admin" className="hover:text-[#EA580C] transition-colors">Admin Dashboard</Link></li>
             </ul>

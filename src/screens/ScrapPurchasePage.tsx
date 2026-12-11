@@ -453,7 +453,7 @@ export function ScrapPurchasePage() {
                 </p>
               </div>
               <div className="flex flex-wrap gap-3">
-                <Link to="/scrap-sell" className="h-11 px-4 rounded-xl bg-[#EA580C] text-white text-sm font-bold inline-flex items-center">
+                <Link to="/scrap-sell/" className="h-11 px-4 rounded-xl bg-[#EA580C] text-white text-sm font-bold inline-flex items-center">
                   Get Scrap Car Quote
                 </Link>
                 <a href={phoneHref} className="h-11 px-4 rounded-xl border border-white/20 text-white text-sm font-semibold inline-flex items-center gap-2">

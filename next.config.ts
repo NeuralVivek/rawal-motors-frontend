@@ -38,6 +38,7 @@ import type { NextConfig } from 'next';
 const nextConfig: NextConfig = {
   distDir: process.env.NODE_ENV === 'development' ? '.next-dev' : '.next',
   outputFileTracingRoot: process.cwd(),
+  skipTrailingSlashRedirect: true,
 
   async redirects() {
     return [
@@ -65,12 +66,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: '/scrap-purchase',
-        destination: '/scrap-sell',
-        permanent: true,
-      },
-      {
-        source: '/car-scrap-buyers-in-delhi',
-        destination: '/scrap-sell',
+        destination: '/scrap-sell/',
         permanent: true,
       },
     ];

@@ -48,8 +48,13 @@ export async function generateMetadata(props: StorefrontPageProps): Promise<Meta
   const socialImage =
     route.canonicalPath === '/'
       ? getAbsoluteImageUrl(siteData.settings.heroImage, siteOrigin)
-      : undefined;
-  const socialImageAlt = siteData.settings.heroImageAlt || 'Rawal Motor luxury car spare parts';
+      : route.canonicalPath === '/car-scrap-buyers-in-gurugram/'
+        ? getAbsoluteImageUrl('/src/assets/images/scrap_luxury_suv_1796144081930.webp', siteOrigin)
+        : undefined;
+  const socialImageAlt =
+    route.canonicalPath === '/car-scrap-buyers-in-gurugram/'
+      ? 'Luxury SUV shown for a car scrap evaluation enquiry'
+      : siteData.settings.heroImageAlt || 'Rawal Motor luxury car spare parts';
 
   return {
     title: route.title,
@@ -69,7 +74,11 @@ export async function generateMetadata(props: StorefrontPageProps): Promise<Meta
       ...(socialImage ? { images: [{ url: socialImage, alt: socialImageAlt }] } : {}),
     },
     twitter: {
-      card: 'summary_large_image',
+      card:
+        route.canonicalPath === '/scrap-car-buyers-near-me/' ||
+        route.canonicalPath === '/accident-car-scrap-buyers/'
+          ? 'summary'
+          : 'summary_large_image',
       title: route.title,
       description: route.description,
       ...(socialImage ? { images: [socialImage] } : {}),

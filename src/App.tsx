@@ -9,14 +9,17 @@ import { WhatsAppButton } from './components/WhatsAppButton.tsx';
 import { AuthProvider } from './context/AuthContext.tsx';
 import { SiteProvider } from './context/SiteContext.tsx';
 import { AdminPage } from './screens/AdminPage.tsx';
+import { AccidentCarScrapBuyersPage } from './screens/AccidentCarScrapBuyersPage.tsx';
 import { CarDetailPage } from './screens/CarDetailPage.tsx';
 import { CategoryDetailPage } from './screens/CategoryDetailPage.tsx';
 import { ContactPage } from './screens/ContactPage.tsx';
 import { HomePage } from './screens/HomePage.tsx';
+import { GurugramScrapBuyersPage } from './screens/GurugramScrapBuyersPage.tsx';
 import { NewPartsPage } from './screens/NewPartsPage.tsx';
 import { ProductDetailPage } from './screens/ProductDetailPage.tsx';
 import { ProductsPage } from './screens/ProductsPage.tsx';
 import { ScrapPurchasePage } from './screens/ScrapPurchasePage.tsx';
+import { ScrapCarBuyersNearMePage } from './screens/ScrapCarBuyersNearMePage.tsx';
 import { ServiceDetailPage } from './screens/ServiceDetailPage.tsx';
 import { UsedPartsPage } from './screens/UsedPartsPage.tsx';
 import type { SiteBootstrapData } from './types/index.ts';
@@ -57,7 +60,16 @@ function AnimatedMain({ siteOrigin }: { siteOrigin?: string }) {
       document.head.appendChild(canonical);
     }
 
-    const pathname = location.pathname === '/' ? '/' : location.pathname.replace(/\/+$/, '');
+    const normalizedPath = location.pathname === '/' ? '/' : location.pathname.replace(/\/+$/, '');
+    const trailingSlashPaths = new Set([
+      '/scrap-sell',
+      '/car-scrap-buyers-in-gurugram',
+      '/scrap-car-buyers-near-me',
+      '/accident-car-scrap-buyers',
+    ]);
+    const pathname = trailingSlashPaths.has(normalizedPath)
+      ? `${normalizedPath}/`
+      : normalizedPath;
     canonical.href = new URL(pathname, siteOrigin).toString();
   }, [location.pathname, location.search, siteOrigin]);
 
@@ -79,8 +91,11 @@ function AnimatedMain({ siteOrigin }: { siteOrigin?: string }) {
         <Route path="/used-parts" element={<UsedPartsPage />} />
         <Route path="/new-parts" element={<NewPartsPage />} />
         <Route path="/scrap-sell" element={<ScrapPurchasePage />} />
-        <Route path="/scrap-purchase" element={<Navigate to="/scrap-sell" replace />} />
-        <Route path="/car-scrap-buyers-in-delhi" element={<Navigate to="/scrap-sell" replace />} />
+        <Route path="/scrap-car-buyers-near-me" element={<ScrapCarBuyersNearMePage />} />
+        <Route path="/car-scrap-buyers-in-gurugram" element={<GurugramScrapBuyersPage />} />
+        <Route path="/accident-car-scrap-buyers" element={<AccidentCarScrapBuyersPage />} />
+        <Route path="/scrap-purchase" element={<Navigate to="/scrap-sell/" replace />} />
+        <Route path="/car-scrap-buyers-in-delhi" element={<Navigate to="/scrap-sell/" replace />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/admin" element={<AdminPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />

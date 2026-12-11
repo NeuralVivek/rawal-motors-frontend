@@ -9,7 +9,7 @@ const NAV_ITEMS = [
   { label: 'Catalogue', to: '/products' },
   { label: 'Used Parts', to: '/used-parts' },
   { label: 'New Parts', to: '/new-parts' },
-  { label: 'Scrap Sell', to: '/scrap-sell' },
+  { label: 'Scrap Sell', to: '/scrap-sell/' },
   { label: 'Contact', to: '/contact' },
 ];
 
@@ -42,6 +42,10 @@ export function Header() {
   }, []);
 
   const brandName = settings?.brandName || 'Rawal Motor';
+  const imageFreePath = location.pathname.replace(/\/+$/, '');
+  const isImageFreeLanding =
+    imageFreePath === '/scrap-car-buyers-near-me' ||
+    imageFreePath === '/accident-car-scrap-buyers';
   const locations = settings?.locations?.length
     ? settings.locations
     : ['New Delhi, India', 'Mumbai, MH', 'Dubai, UAE'];
@@ -55,15 +59,17 @@ export function Header() {
               to="/"
               className="flex items-center gap-3 text-lg sm:text-xl font-bold tracking-tight text-[#141619] whitespace-nowrap shrink-0 transition-opacity hover:opacity-90"
             >
-              <span className="w-14 h-12 sm:w-16 sm:h-[52px] rounded-2xl overflow-hidden bg-white shadow-[0_2px_10px_rgba(15,23,42,0.08)] ring-1 ring-black/6 p-1 flex items-center justify-center shrink-0">
-                <SafeImage
-                  src={settings?.logoUrl || '/src/assets/images/rawal_motor_logo_1796135553516.jpg'}
-                  fallbackSrc="/src/assets/images/rawal_motor_logo_1796135553516.jpg"
-                  alt={brandName}
-                  eager
-                  className="w-full h-full object-contain scale-[1.08]"
-                />
-              </span>
+              {!isImageFreeLanding && (
+                <span className="w-14 h-12 sm:w-16 sm:h-[52px] rounded-2xl overflow-hidden bg-white shadow-[0_2px_10px_rgba(15,23,42,0.08)] ring-1 ring-black/6 p-1 flex items-center justify-center shrink-0">
+                  <SafeImage
+                    src={settings?.logoUrl || '/src/assets/images/rawal_motor_logo_1796135553516.jpg'}
+                    fallbackSrc="/src/assets/images/rawal_motor_logo_1796135553516.jpg"
+                    alt={brandName}
+                    eager
+                    className="w-full h-full object-contain scale-[1.08]"
+                  />
+                </span>
+              )}
               <span className="font-display">{brandName}</span>
             </Link>
 
@@ -168,6 +174,7 @@ export function Header() {
                   setLocOpen(false);
                 }}
                 aria-label="Notifications"
+                suppressHydrationWarning
                 className="w-10 h-10 rounded-full bg-white shadow-[0_2px_8px_rgba(15,23,42,0.06)] flex items-center justify-center text-[#141619] hover:bg-[#F8FAFC] transition-colors relative cursor-pointer"
               >
                 <Bell className="w-4 h-4" />

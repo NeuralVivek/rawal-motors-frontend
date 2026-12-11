@@ -50,7 +50,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/products',
     '/new-parts',
     '/used-parts',
-    '/scrap-sell',
+    '/scrap-sell/',
+    '/car-scrap-buyers-in-gurugram/',
+    '/scrap-car-buyers-near-me/',
+    '/accident-car-scrap-buyers/',
     '/contact',
   ];
 

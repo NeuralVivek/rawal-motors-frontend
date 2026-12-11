@@ -96,6 +96,102 @@ describe('SEO route metadata', () => {
     expect(buildPageStructuredData(route, siteData)).toEqual([]);
   });
 
+  it('creates Gurugram landing metadata, canonical breadcrumbs and visible FAQ structured data', () => {
+    const route = getSeoRoute('/car-scrap-buyers-in-gurugram', {}, siteData);
+    const schemas = buildPageStructuredData(route, siteData, 'https://rawalmotors.com');
+    const breadcrumbSchema = schemas.find((schema) => schema['@type'] === 'BreadcrumbList');
+    const faqSchema = schemas.find((schema) => schema['@type'] === 'FAQPage');
+
+    expect(route).toMatchObject({
+      title: 'Car Scrap Buyers in Gurugram | Sell Old & Damaged Cars – Rawal Motors',
+      description:
+        'Looking for car scrap buyers in Gurugram? Contact Rawal Motors to sell old, damaged, accident and unwanted cars. Enquire today for vehicle evaluation.',
+      canonicalPath: '/car-scrap-buyers-in-gurugram/',
+      canonical: true,
+      indexable: true,
+    });
+    expect(breadcrumbSchema).toMatchObject({
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { position: 1, name: 'Home', item: 'https://rawalmotors.com/' },
+        {
+          position: 2,
+          name: 'Car Scrap Buyers in Gurugram',
+          item: 'https://rawalmotors.com/car-scrap-buyers-in-gurugram/',
+        },
+      ],
+    });
+    expect(faqSchema).toMatchObject({
+      '@type': 'FAQPage',
+      mainEntity: expect.arrayContaining([
+        expect.objectContaining({
+          '@type': 'Question',
+          name: 'How can I sell my old car for scrap in Gurgaon?',
+        }),
+      ]),
+    });
+    expect(faqSchema?.mainEntity).toHaveLength(10);
+  });
+
+  it('creates indexable metadata and FAQ structured data for the nearby scrap buyer page', () => {
+    const route = getSeoRoute('/scrap-car-buyers-near-me', {}, siteData);
+    const schemas = buildPageStructuredData(route, siteData, 'https://rawalmotors.com');
+    const breadcrumbSchema = schemas.find((schema) => schema['@type'] === 'BreadcrumbList');
+    const faqSchema = schemas.find((schema) => schema['@type'] === 'FAQPage');
+
+    expect(route).toMatchObject({
+      title: 'Scrap Car Buyers Near Me | Sell Your Old Car – Rawal Motors',
+      description:
+        'Looking for scrap car buyers near you? Contact Rawal Motors to enquire about selling old, damaged, accident and unwanted cars. Get in touch today.',
+      canonicalPath: '/scrap-car-buyers-near-me/',
+      canonical: true,
+      indexable: true,
+    });
+    expect(route.keywords).toBeUndefined();
+    expect(breadcrumbSchema).toMatchObject({
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { position: 1, name: 'Home', item: 'https://rawalmotors.com/' },
+        {
+          position: 2,
+          name: 'Scrap Car Buyers Near Me',
+          item: 'https://rawalmotors.com/scrap-car-buyers-near-me/',
+        },
+      ],
+    });
+    expect(faqSchema?.mainEntity).toHaveLength(12);
+  });
+
+  it('creates an image-free accident car landing route with trailing-slash canonical metadata and visible FAQs', () => {
+    const route = getSeoRoute('/accident-car-scrap-buyers/', {}, siteData);
+    const schemas = buildPageStructuredData(route, siteData, 'https://rawalmotors.com');
+    const breadcrumbSchema = schemas.find((schema) => schema['@type'] === 'BreadcrumbList');
+    const faqSchema = schemas.find((schema) => schema['@type'] === 'FAQPage');
+
+    expect(route).toMatchObject({
+      title: 'Accident Car Scrap Buyers | Sell Damaged & Accident Cars – Rawal Motors',
+      canonicalPath: '/accident-car-scrap-buyers/',
+      canonical: true,
+      indexable: true,
+    });
+    expect(route.description).toContain('accident-damaged car');
+    expect(getSeoRoute('/accident-car-scrap-buyers', {}, siteData).canonicalPath).toBe(
+      '/accident-car-scrap-buyers/'
+    );
+    expect(breadcrumbSchema).toMatchObject({
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { position: 1, name: 'Home', item: 'https://rawalmotors.com/' },
+        {
+          position: 2,
+          name: 'Accident Car Scrap Buyers',
+          item: 'https://rawalmotors.com/accident-car-scrap-buyers/',
+        },
+      ],
+    });
+    expect(faqSchema?.mainEntity).toHaveLength(10);
+  });
+
   it('builds product metadata and Product structured data from a known product route', () => {
     const route = getSeoRoute('/products/oem-engine-assembly', {}, siteData);
     const productSchema = buildPageStructuredData(route, siteData).find(

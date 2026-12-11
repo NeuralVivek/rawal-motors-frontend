@@ -4,7 +4,7 @@
 type AppRoutes = "/[[...slug]]"
 type PageRoutes = never
 type LayoutRoutes = "/"
-type RedirectRoutes = "/[[...path]]" | "/car-insurance" | "/car-loan" | "/car-scrap-buyers-in-delhi" | "/scrap-purchase"
+type RedirectRoutes = "/[[...path]]" | "/car-insurance" | "/car-loan" | "/scrap-purchase"
 type RewriteRoutes = "/uploads/[[...path]]"
 type Routes = AppRoutes | PageRoutes | LayoutRoutes | RedirectRoutes | RewriteRoutes
 
@@ -15,7 +15,6 @@ interface ParamMap {
   "/[[...slug]]": { "slug"?: string[]; }
   "/car-insurance": {}
   "/car-loan": {}
-  "/car-scrap-buyers-in-delhi": {}
   "/scrap-purchase": {}
   "/uploads/[[...path]]": { "path"?: string[]; }
 }
