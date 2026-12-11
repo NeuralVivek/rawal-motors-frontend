@@ -6,6 +6,7 @@ interface SafeImageProps {
   alt: string;
   className?: string;
   fallbackLabel?: string;
+  fallbackSrc?: string;
   eager?: boolean;
   priority?: boolean;
 }
@@ -15,11 +16,17 @@ export function SafeImage({
   alt,
   className = '',
   fallbackLabel,
+  fallbackSrc,
   eager = false,
   priority = false,
 }: SafeImageProps) {
-  const [failed, setFailed] = useState(false);
-  const safeSrc = isSafeMediaUrl(src);
+  const [fallbackForSrc, setFallbackForSrc] = useState<string | null>(null);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const primarySrc = isSafeMediaUrl(src);
+  const safeFallbackSrc = isSafeMediaUrl(fallbackSrc);
+  const usingFallback = fallbackForSrc === primarySrc;
+  const failed = failedSrc === primarySrc;
+  const safeSrc = usingFallback ? safeFallbackSrc : primarySrc || safeFallbackSrc;
 
   if (!safeSrc || failed) {
     return (
@@ -45,7 +52,13 @@ export function SafeImage({
       src={safeSrc}
       alt={alt}
       referrerPolicy="no-referrer"
-      onError={() => setFailed(true)}
+      onError={() => {
+        if (!usingFallback && primarySrc && safeFallbackSrc && primarySrc !== safeFallbackSrc) {
+          setFallbackForSrc(primarySrc);
+          return;
+        }
+        setFailedSrc(primarySrc);
+      }}
       className={className}
       loading={eager ? 'eager' : 'lazy'}
       fetchPriority={priority ? 'high' : 'auto'}

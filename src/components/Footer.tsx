@@ -32,6 +32,7 @@ export function Footer() {
               <span className="w-16 h-14 sm:w-20 sm:h-16 rounded-2xl overflow-hidden bg-white ring-1 ring-white/15 shadow-md p-1.5 flex items-center justify-center shrink-0">
                 <SafeImage
                   src={settings?.logoUrl || '/src/assets/images/rawal_motor_logo_1796135553516.jpg'}
+                  fallbackSrc="/src/assets/images/rawal_motor_logo_1796135553516.jpg"
                   alt={settings?.brandName || 'Rawal Motor'}
                   eager
                   className="w-full h-full object-contain scale-[1.08]"

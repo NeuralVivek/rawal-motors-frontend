@@ -58,6 +58,7 @@ export function Header() {
               <span className="w-14 h-12 sm:w-16 sm:h-[52px] rounded-2xl overflow-hidden bg-white shadow-[0_2px_10px_rgba(15,23,42,0.08)] ring-1 ring-black/6 p-1 flex items-center justify-center shrink-0">
                 <SafeImage
                   src={settings?.logoUrl || '/src/assets/images/rawal_motor_logo_1796135553516.jpg'}
+                  fallbackSrc="/src/assets/images/rawal_motor_logo_1796135553516.jpg"
                   alt={brandName}
                   eager
                   className="w-full h-full object-contain scale-[1.08]"
