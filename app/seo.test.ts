@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { buildPageStructuredData, getSeoRoute, getSiteOrigin, HOMEPAGE_SEO } from './seo';
+import { buildPageStructuredData, getCanonicalUrl, getSeoRoute, getSiteOrigin, HOMEPAGE_SEO } from './seo';
 import type { SiteBootstrapData } from '../src/types/index';
 
 const siteData: SiteBootstrapData = {
@@ -76,6 +76,14 @@ afterEach(() => {
 });
 
 describe('SEO route metadata', () => {
+  it('resolves category and product ID aliases to absolute slug canonicals', () => {
+    const category = getSeoRoute('/categories/cat-1', {}, siteData);
+    const product = getSeoRoute('/products/product-1', {}, siteData);
+
+    expect(getCanonicalUrl(category, 'https://rawalmotors.com')).toBe('https://rawalmotors.com/categories/engine-parts');
+    expect(getCanonicalUrl(product, 'https://rawalmotors.com')).toBe('https://rawalmotors.com/products/oem-engine-assembly');
+  });
+
   it('uses focused homepage metadata when no CMS homepage SEO entry exists', () => {
     const route = getSeoRoute('/', {}, siteData);
 
@@ -96,11 +104,10 @@ describe('SEO route metadata', () => {
     expect(buildPageStructuredData(route, siteData)).toEqual([]);
   });
 
-  it('creates Gurugram landing metadata, canonical breadcrumbs and visible FAQ structured data', () => {
+  it('creates Gurugram landing metadata and canonical breadcrumbs without FAQ markup', () => {
     const route = getSeoRoute('/car-scrap-buyers-in-gurugram', {}, siteData);
     const schemas = buildPageStructuredData(route, siteData, 'https://rawalmotors.com');
     const breadcrumbSchema = schemas.find((schema) => schema['@type'] === 'BreadcrumbList');
-    const faqSchema = schemas.find((schema) => schema['@type'] === 'FAQPage');
 
     expect(route).toMatchObject({
       title: 'Car Scrap Buyers in Gurugram | Sell Old & Damaged Cars – Rawal Motors',
@@ -121,23 +128,13 @@ describe('SEO route metadata', () => {
         },
       ],
     });
-    expect(faqSchema).toMatchObject({
-      '@type': 'FAQPage',
-      mainEntity: expect.arrayContaining([
-        expect.objectContaining({
-          '@type': 'Question',
-          name: 'How can I sell my old car for scrap in Gurgaon?',
-        }),
-      ]),
-    });
-    expect(faqSchema?.mainEntity).toHaveLength(10);
+    expect(schemas.some((schema) => schema['@type'] === 'FAQPage')).toBe(false);
   });
 
-  it('creates indexable metadata and FAQ structured data for the nearby scrap buyer page', () => {
+  it('creates indexable metadata and breadcrumbs for the nearby scrap buyer page', () => {
     const route = getSeoRoute('/scrap-car-buyers-near-me', {}, siteData);
     const schemas = buildPageStructuredData(route, siteData, 'https://rawalmotors.com');
     const breadcrumbSchema = schemas.find((schema) => schema['@type'] === 'BreadcrumbList');
-    const faqSchema = schemas.find((schema) => schema['@type'] === 'FAQPage');
 
     expect(route).toMatchObject({
       title: 'Scrap Car Buyers Near Me | Sell Your Old Car – Rawal Motors',
@@ -148,6 +145,11 @@ describe('SEO route metadata', () => {
       indexable: true,
     });
     expect(route.keywords).toBeUndefined();
+    expect(schemas).toContainEqual(expect.objectContaining({
+      '@type': 'Service',
+      name: route.title,
+      description: route.description,
+    }));
     expect(breadcrumbSchema).toMatchObject({
       '@type': 'BreadcrumbList',
       itemListElement: [
@@ -159,14 +161,12 @@ describe('SEO route metadata', () => {
         },
       ],
     });
-    expect(faqSchema?.mainEntity).toHaveLength(12);
   });
 
-  it('creates an image-free accident car landing route with trailing-slash canonical metadata and visible FAQs', () => {
+  it('creates an accident car landing route with trailing-slash canonical metadata', () => {
     const route = getSeoRoute('/accident-car-scrap-buyers/', {}, siteData);
     const schemas = buildPageStructuredData(route, siteData, 'https://rawalmotors.com');
     const breadcrumbSchema = schemas.find((schema) => schema['@type'] === 'BreadcrumbList');
-    const faqSchema = schemas.find((schema) => schema['@type'] === 'FAQPage');
 
     expect(route).toMatchObject({
       title: 'Accident Car Scrap Buyers | Sell Damaged & Accident Cars – Rawal Motors',
@@ -189,7 +189,6 @@ describe('SEO route metadata', () => {
         },
       ],
     });
-    expect(faqSchema?.mainEntity).toHaveLength(10);
   });
 
   it('builds product metadata and Product structured data from a known product route', () => {

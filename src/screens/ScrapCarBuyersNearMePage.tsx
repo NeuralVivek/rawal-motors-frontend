@@ -251,7 +251,7 @@ export function ScrapCarBuyersNearMePage() {
                 </p>
                 <p>
                   Location, access and whether the car can run may affect the practical arrangements. Old car
-                  scrap buyers near me should be able to explain these details before you agree to release
+                  scrap buyers should be able to explain these details before you agree to release
                   your vehicle. Share an accurate address or locality so availability can be checked rather
                   than assuming service in every nearby area.
                 </p>
@@ -348,14 +348,18 @@ export function ScrapCarBuyersNearMePage() {
               </p>
               <p>
                 For location-specific information, visit our pages for{' '}
-                <Link to="/car-scrap-buyers-in-delhi/" className="font-semibold text-[#C84D0A] underline decoration-[#F3C7B8] underline-offset-2 hover:text-[#EA580C]">
+                <Link to="/scrap-sell/" className="font-semibold text-[#C84D0A] underline decoration-[#F3C7B8] underline-offset-2 hover:text-[#EA580C]">
                   car scrap buyers in Delhi
                 </Link>{' '}
                 and{' '}
                 <Link to="/car-scrap-buyers-in-gurugram/" className="font-semibold text-[#C84D0A] underline decoration-[#F3C7B8] underline-offset-2 hover:text-[#EA580C]">
                   car scrap buyers in Gurugram
                 </Link>
-                . These are service-area pages, not addresses for local branches.
+                . For collision-damaged vehicles, see our{' '}
+                <Link to="/accident-car-scrap-buyers/" className="font-semibold text-[#C84D0A] underline decoration-[#F3C7B8] underline-offset-2 hover:text-[#EA580C]">
+                  accident car scrap enquiries
+                </Link>.
+                These are service-area pages, not addresses for local branches.
               </p>
             </div>
           </div>

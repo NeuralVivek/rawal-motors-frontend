@@ -106,11 +106,6 @@ export function GurugramScrapBuyersPage() {
       'Car Scrap Buyers in Gurugram | Sell Old & Damaged Cars – Rawal Motors',
       'Looking for car scrap buyers in Gurugram? Contact Rawal Motors to sell old, damaged, accident and unwanted cars. Enquire today for vehicle evaluation.'
     );
-    const keywords = document.querySelector<HTMLMetaElement>('meta[name="keywords"]');
-    if (keywords) {
-      keywords.content =
-        'Car Scrap Buyers in Gurugram, Car Scrap Buyers in Gurgaon, Car Scrap Dealers in Gurugram, Old Car Scrap Buyers in Gurgaon, Sell Old Car for Scrap in Gurgaon, Luxury Car Scrap Buyers in Gurgaon, Accident Car Scrap Buyers in Gurgaon, Damaged Car Buyers in Gurugram, Scrap Car Buyers Near Me Gurgaon, Car Scrapping Services in Gurugram, Vehicle Scrap Dealers in Gurgaon';
-    }
   }, [applySeoPage]);
 
   const phoneNumber = settings?.contactPhone || '9813750000';
@@ -209,7 +204,7 @@ export function GurugramScrapBuyersPage() {
         </div>
       </section>
 
-      <main>
+      <div>
         <section className="bg-white py-12">
           <div className="mx-auto grid max-w-6xl gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
             <div className="lg:col-span-7">
@@ -467,7 +462,7 @@ export function GurugramScrapBuyersPage() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </div>
   );
 }

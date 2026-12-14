@@ -162,6 +162,15 @@ export function CarDetailPage() {
             ))}
           </ul>
 
+          {isSell && (
+            <p className="text-sm leading-6 text-[#475569]">
+              For an old or damaged vehicle, explore our{' '}
+              <Link to="/scrap-car-buyers-near-me/" className="font-semibold text-[#C2410C] hover:underline">
+                scrap car buying enquiries
+              </Link>.
+            </p>
+          )}
+
           {submitted ? (
             <div className="rounded-2xl bg-[#F7F8FA] p-5 text-center space-y-3">
               <CheckCircle2 className="w-10 h-10 text-[#16A34A] mx-auto" />

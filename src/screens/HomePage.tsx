@@ -62,6 +62,16 @@ export function HomePage() {
           decoding="async"
           className="block h-auto w-full rounded-2xl"
         />
+        <p className="mt-4 text-sm leading-6 text-[#475569]">
+          Looking to sell an old or damaged vehicle? Explore our{' '}
+          <Link to="/scrap-car-buyers-near-me/" className="font-semibold text-[#C2410C] hover:underline">
+            scrap car buyers near you
+          </Link>{' '}
+          or read about{' '}
+          <Link to="/accident-car-scrap-buyers/" className="font-semibold text-[#C2410C] hover:underline">
+            accident car enquiries
+          </Link>.
+        </p>
       </section>
 
       {home?.showSellBuyCars !== false && (

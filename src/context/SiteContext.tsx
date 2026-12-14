@@ -1,4 +1,11 @@
 import { createContext, useCallback, useContext, useState, type ReactNode } from 'react';
+import {
+  buildPageStructuredData,
+  buildSiteStructuredData,
+  getAbsoluteImageUrl,
+  getCanonicalUrl,
+  getSeoRoute,
+} from '../../app/seo';
 import { fetchSiteData } from '../lib/api.ts';
 import type {
   Category,
@@ -27,9 +34,11 @@ const SiteContext = createContext<SiteContextValue | undefined>(undefined);
 export function SiteProvider({
   children,
   initialData,
+  siteOrigin,
 }: {
   children: ReactNode;
   initialData: SiteBootstrapData;
+  siteOrigin?: string;
 }) {
   const [settings, setSettings] = useState<SiteSettings | null>(initialData.settings);
   const [categories, setCategories] = useState<Category[]>(initialData.categories);
@@ -60,28 +69,79 @@ export function SiteProvider({
   }, []);
 
   const applySeoPage = useCallback(
-    (pageKey: string, overrideTitle?: string, overrideDesc?: string) => {
+    () => {
       if (!settings) return;
-      const seo = settings.seoPages.find((p) => p.pageKey === pageKey);
-      const nextTitle = overrideTitle || seo?.title || settings.brandName;
-      const nextDesc = overrideDesc || seo?.description || settings.heroSubtitle;
-      document.title = nextTitle;
+      const query: Record<string, string | string[]> = {};
+      const params = new URLSearchParams(window.location.search);
+      params.forEach((_value, key) => {
+        const values = params.getAll(key);
+        query[key] = values.length === 1 ? values[0] : values;
+      });
+      const siteData = { settings, categories, products, featuredProducts, notifications };
+      const path = window.location.pathname.split('/').map(decodeURIComponent).join('/');
+      const route = getSeoRoute(path, query, siteData);
+      const pageUrl = getCanonicalUrl(route, siteOrigin);
+      const image = route.canonicalPath === '/'
+        ? getAbsoluteImageUrl(settings.heroImage, siteOrigin)
+        : route.canonicalPath === '/car-scrap-buyers-in-gurugram/'
+          ? getAbsoluteImageUrl('/src/assets/images/scrap_luxury_suv_1796144081930.webp', siteOrigin)
+          : undefined;
 
-      const metaContent: Array<[string, string, string]> = [
-        ['name', 'description', nextDesc],
-        ['property', 'og:title', nextTitle],
-        ['property', 'og:description', nextDesc],
-        ['name', 'twitter:title', nextTitle],
-        ['name', 'twitter:description', nextDesc],
-      ];
-      if (seo?.keywords) metaContent.push(['name', 'keywords', seo.keywords]);
+      document.title = route.title;
+      const setMeta = (attribute: 'name' | 'property', name: string, content?: string) => {
+        const selector = `meta[${attribute}="${name}"]`;
+        const elements = document.querySelectorAll<HTMLMetaElement>(selector);
+        elements.forEach((element, index) => {
+          if (!content || index > 0) element.remove();
+        });
+        if (!content) return;
+        const element = document.querySelector<HTMLMetaElement>(selector) || document.createElement('meta');
+        element.setAttribute(attribute, name);
+        element.content = content;
+        if (!element.isConnected) document.head.appendChild(element);
+      };
+      setMeta('name', 'description', route.description);
+      setMeta('name', 'keywords', route.keywords);
+      setMeta('name', 'robots', `${route.indexable ? 'index' : 'noindex'}, follow`);
+      setMeta('property', 'og:title', route.title);
+      setMeta('property', 'og:description', route.description);
+      setMeta('property', 'og:url', pageUrl);
+      setMeta('property', 'og:image', image);
+      setMeta('property', 'og:image:alt', image
+        ? route.canonicalPath === '/car-scrap-buyers-in-gurugram/'
+          ? 'Luxury SUV shown for a car scrap evaluation enquiry'
+          : settings.heroImageAlt || 'Rawal Motor luxury car spare parts'
+        : undefined);
+      setMeta('name', 'twitter:title', route.title);
+      setMeta('name', 'twitter:description', route.description);
+      setMeta('name', 'twitter:card', image ? 'summary_large_image' : 'summary');
+      setMeta('name', 'twitter:image', image);
 
-      for (const [attribute, name, content] of metaContent) {
-        const element = document.querySelector<HTMLMetaElement>(`meta[${attribute}="${name}"]`);
-        element?.setAttribute('content', content);
+      let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+      if (!pageUrl) {
+        canonical?.remove();
+      } else {
+        if (!canonical) {
+          canonical = document.createElement('link');
+          canonical.rel = 'canonical';
+          document.head.appendChild(canonical);
+        }
+        canonical.href = pageUrl;
+      }
+
+      document.querySelectorAll('script[data-site-seo]').forEach((script) => script.remove());
+      for (const schema of [
+        buildSiteStructuredData(siteData, siteOrigin),
+        ...buildPageStructuredData(route, siteData, siteOrigin),
+      ]) {
+        const script = document.createElement('script');
+        script.type = 'application/ld+json';
+        script.dataset.siteSeo = '';
+        script.textContent = JSON.stringify(schema).replace(/</g, '\\u003c');
+        document.body.appendChild(script);
       }
     },
-    [settings]
+    [settings, categories, products, featuredProducts, notifications, siteOrigin]
   );
 
   return (

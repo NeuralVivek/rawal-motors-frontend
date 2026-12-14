@@ -1,9 +1,6 @@
 import type { Product, SiteBootstrapData } from '../src/types/index';
 import { CAR_OFFERINGS, SERVICE_OFFERINGS } from '../src/lib/offerings';
 import { isSafeMediaUrl } from '../src/lib/utils';
-import { GURUGRAM_SCRAP_FAQS } from '../src/lib/gurugramScrapFaq';
-import { NEARBY_SCRAP_FAQS } from '../src/lib/nearbyScrapFaq';
-import { ACCIDENT_CAR_SCRAP_FAQS } from '../src/lib/accidentCarScrapFaq';
 
 export type SeoSearchParams = Record<string, string | string[] | undefined>;
 
@@ -25,6 +22,10 @@ export interface SeoRoute {
   car?: (typeof CAR_OFFERINGS)[number];
 }
 
+export function getCanonicalUrl(route: SeoRoute, siteOrigin?: string): string | undefined {
+  return siteOrigin && route.canonical ? new URL(route.canonicalPath, siteOrigin).toString() : undefined;
+}
+
 export const HOMEPAGE_SEO = {
   title: 'Rawal Motor | Luxury Car Spare Parts & Scrap Buyers',
   description:
@@ -33,7 +34,7 @@ export const HOMEPAGE_SEO = {
     'luxury car spare parts, new car spare parts, used car spare parts, second hand car parts, luxury car scrap buyers, old car scrap buyers, damaged car buyers, sell old luxury car',
 };
 
-export function getSiteOrigin(): string | undefined {
+export function getSiteOrigin(): string {
   const configured = process.env.SITE_URL?.trim();
   if (!configured) return 'https://rawalmotors.com';
 
@@ -71,7 +72,6 @@ export function getSeoRoute(
   const seoConfig = (pageKey: string) => siteData.settings.seoPages.find((page) => page.pageKey === pageKey);
   const homeSeo = seoConfig('home');
   const productsSeo = seoConfig('products');
-  const scrapSeo = seoConfig('scrap');
   let title = `${brand} — Luxury Car Spare Parts & Scrap Specialists`;
   let description = siteData.settings.heroSubtitle;
   let keywords: string | undefined;
@@ -108,8 +108,6 @@ export function getSeoRoute(
     title = 'Car Scrap Buyers in Delhi | Sell Your Old Car – Rawal Motors';
     description =
       'Looking for reliable car scrap buyers in Delhi? Contact Rawal Motors to request a quotation for old, accidental and damaged cars. Get in touch today.';
-    keywords =
-      'Car Scrap Buyers in Delhi, Car Scrap Buyer in Delhi, Old Car Scrap Buyers in Delhi, Scrap Car Buyers in Delhi, Car Scrap Purchase in Delhi';
     canonicalPath = '/scrap-sell/';
     service = SERVICE_OFFERINGS.find((item) => item.slug === 'buy-luxury-car-scrap');
     breadcrumbs = [...breadcrumbs, { name: 'Car Scrap Buyers in Delhi', path: canonicalPath }];
@@ -117,8 +115,6 @@ export function getSeoRoute(
     title = 'Car Scrap Buyers in Gurugram | Sell Old & Damaged Cars – Rawal Motors';
     description =
       'Looking for car scrap buyers in Gurugram? Contact Rawal Motors to sell old, damaged, accident and unwanted cars. Enquire today for vehicle evaluation.';
-    keywords =
-      'Car Scrap Buyers in Gurugram, Car Scrap Buyers in Gurgaon, Car Scrap Dealers in Gurugram, Old Car Scrap Buyers in Gurgaon, Sell Old Car for Scrap in Gurgaon, Luxury Car Scrap Buyers in Gurgaon, Accident Car Scrap Buyers in Gurgaon, Damaged Car Buyers in Gurugram, Scrap Car Buyers Near Me Gurgaon, Car Scrapping Services in Gurugram, Vehicle Scrap Dealers in Gurgaon';
     canonicalPath = `${path}/`;
     breadcrumbs = [...breadcrumbs, { name: 'Car Scrap Buyers in Gurugram', path: canonicalPath }];
   } else if (path === '/scrap-car-buyers-near-me') {
@@ -307,13 +303,19 @@ export function buildPageStructuredData(
     });
   }
 
-  if (route.service) {
+  const isScrapLanding = [
+    '/scrap-sell/',
+    '/car-scrap-buyers-in-gurugram/',
+    '/scrap-car-buyers-near-me/',
+    '/accident-car-scrap-buyers/',
+  ].includes(route.canonicalPath);
+  if (route.service || isScrapLanding) {
     schemas.push({
       '@context': 'https://schema.org',
       '@type': 'Service',
-      name: route.service.title,
-      description: route.service.description,
-      serviceType: route.service.title,
+      name: isScrapLanding ? route.title : route.service?.title,
+      description: isScrapLanding ? route.description : route.service?.description,
+      serviceType: isScrapLanding ? 'Car scrap buying' : route.service?.title,
       provider: businessId
         ? { '@id': businessId }
         : { '@type': 'AutomotiveBusiness', name: siteData.settings.brandName },
@@ -332,114 +334,6 @@ export function buildPageStructuredData(
         ? { '@id': businessId }
         : { '@type': 'AutomotiveBusiness', name: siteData.settings.brandName },
       ...(siteData.settings.locations.length ? { areaServed: siteData.settings.locations } : {}),
-    });
-  }
-
-  if (route.canonicalPath === '/scrap-sell/') {
-    schemas.push({
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Who are the car scrap buyers in Delhi?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text:
-              'Car scrap buyers in Delhi evaluate old, damaged, accidental and non-running vehicles before arranging collection or a suitable handover. Rawal Motors can help owners request a scrap quotation and understand the available next steps.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'How can I sell my old car for scrap in Delhi?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text:
-              'Submit the registration number, vehicle make and model, manufacturing year, condition and contact details through the enquiry form. The team can then contact you to discuss evaluation and collection.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'How is the scrap value of my car calculated?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text:
-              'Vehicle weight, make and model, manufacturing year, condition, metal market movements and reusable components can influence scrap value. A final offer should follow a suitable physical or documented evaluation.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Can I sell an accidental car for scrap?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text:
-              'Accidental vehicles may be considered for scrap purchase, subject to ownership documents and evaluation of the vehicle and reusable components.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'Do you accept non-running vehicles?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text:
-              'Non-running vehicles may be considered for scrap evaluation. Towing or recovery arrangements can be discussed before collection.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'What documents are required to scrap a car in Delhi?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text:
-              'Requirements vary by vehicle and facility. Proof of identity and ownership, the registration certificate and available insurance or pollution records may be required. Confirm the current checklist with the authorized facility or relevant transport authority.',
-          },
-        },
-      ],
-    });
-  }
-
-  if (route.canonicalPath === '/car-scrap-buyers-in-gurugram/') {
-    schemas.push({
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: GURUGRAM_SCRAP_FAQS.map((faq) => ({
-        '@type': 'Question',
-        name: faq.question,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: faq.answer,
-        },
-      })),
-    });
-  }
-
-  if (route.canonicalPath === '/scrap-car-buyers-near-me/') {
-    schemas.push({
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: NEARBY_SCRAP_FAQS.map((faq) => ({
-        '@type': 'Question',
-        name: faq.question,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: faq.answer,
-        },
-      })),
-    });
-  }
-
-  if (route.canonicalPath === '/accident-car-scrap-buyers/') {
-    schemas.push({
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: ACCIDENT_CAR_SCRAP_FAQS.map((faq) => ({
-        '@type': 'Question',
-        name: faq.question,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: faq.answer,
-        },
-      })),
     });
   }
 

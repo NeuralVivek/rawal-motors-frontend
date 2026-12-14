@@ -15,6 +15,8 @@
 import type { MetadataRoute } from 'next';
 import { getSiteOrigin } from './seo';
 
+export const dynamic = 'force-dynamic';
+
 export default function robots(): MetadataRoute.Robots {
   const siteOrigin = getSiteOrigin();
 
@@ -24,7 +26,6 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: '*',
         allow: '/',
         disallow: [
-          '/admin/',
           '/api/',
         ],
       },

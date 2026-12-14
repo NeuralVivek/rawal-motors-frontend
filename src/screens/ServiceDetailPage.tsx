@@ -165,6 +165,19 @@ export function ServiceDetailPage() {
             <ArrowRight className="w-4 h-4" />
           </Link>
 
+          {service.slug === 'buy-luxury-car-scrap' && (
+            <p className="text-sm leading-6 text-[#475569]">
+              For vehicle-specific enquiries, see our{' '}
+              <Link to="/scrap-car-buyers-near-me/" className="font-semibold text-[#C2410C] hover:underline">
+                scrap car buyers
+              </Link>{' '}
+              and{' '}
+              <Link to="/accident-car-scrap-buyers/" className="font-semibold text-[#C2410C] hover:underline">
+                accident-damaged car guide
+              </Link>.
+            </p>
+          )}
+
           {submitted ? (
             <div className="rounded-2xl bg-[#F7F8FA] p-5 text-center space-y-2">
               <CheckCircle2 className="w-10 h-10 text-[#16A34A] mx-auto" />

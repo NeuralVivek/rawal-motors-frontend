@@ -372,7 +372,7 @@ export function AccidentCarScrapBuyersPage() {
             </p>
             <ul className="mt-5 flex flex-wrap gap-3">
               <li>
-                <Link to="/car-scrap-buyers-in-delhi/" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-black/7 bg-white px-4 py-3 text-sm font-semibold text-[#141619] hover:border-[#F3C7B8] hover:text-[#C84D0A]">
+                <Link to="/scrap-sell/" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-black/7 bg-white px-4 py-3 text-sm font-semibold text-[#141619] hover:border-[#F3C7B8] hover:text-[#C84D0A]">
                   <MapPin className="h-4 w-4 text-[#EA580C]" /> Car Scrap Buyers in Delhi
                 </Link>
               </li>

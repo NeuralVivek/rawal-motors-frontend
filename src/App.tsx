@@ -1,13 +1,13 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import { MotionConfig, motion } from 'motion/react';
 import { BrowserRouter, MemoryRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { Footer } from './components/Footer.tsx';
 import { Header } from './components/Header.tsx';
 import { WhatsAppButton } from './components/WhatsAppButton.tsx';
 import { AuthProvider } from './context/AuthContext.tsx';
-import { SiteProvider } from './context/SiteContext.tsx';
+import { SiteProvider, useSite } from './context/SiteContext.tsx';
 import { AdminPage } from './screens/AdminPage.tsx';
 import { AccidentCarScrapBuyersPage } from './screens/AccidentCarScrapBuyersPage.tsx';
 import { CarDetailPage } from './screens/CarDetailPage.tsx';
@@ -24,54 +24,17 @@ import { ServiceDetailPage } from './screens/ServiceDetailPage.tsx';
 import { UsedPartsPage } from './screens/UsedPartsPage.tsx';
 import type { SiteBootstrapData } from './types/index.ts';
 
-function AnimatedMain({ siteOrigin }: { siteOrigin?: string }) {
+function AnimatedMain() {
   const location = useLocation();
-  const isInitialLocation = useRef(true);
+  const { applySeoPage } = useSite();
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, [location.pathname]);
 
   useEffect(() => {
-    if (isInitialLocation.current) {
-      isInitialLocation.current = false;
-      return;
-    }
-
-    const isAdmin = location.pathname === '/admin' || location.pathname.startsWith('/admin/');
-    const hasProductFilters = location.pathname === '/products' && location.search.length > 0;
-    const robotsTags = document.querySelectorAll<HTMLMetaElement>('meta[name="robots"]');
-    if (robotsTags.length > 0) {
-      robotsTags[0].content = isAdmin || hasProductFilters ? 'noindex,follow' : 'index,follow';
-      robotsTags.forEach((tag, index) => {
-        if (index > 0) tag.remove();
-      });
-    }
-
-    let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (!siteOrigin || isAdmin) {
-      canonical?.remove();
-      return;
-    }
-
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.rel = 'canonical';
-      document.head.appendChild(canonical);
-    }
-
-    const normalizedPath = location.pathname === '/' ? '/' : location.pathname.replace(/\/+$/, '');
-    const trailingSlashPaths = new Set([
-      '/scrap-sell',
-      '/car-scrap-buyers-in-gurugram',
-      '/scrap-car-buyers-near-me',
-      '/accident-car-scrap-buyers',
-    ]);
-    const pathname = trailingSlashPaths.has(normalizedPath)
-      ? `${normalizedPath}/`
-      : normalizedPath;
-    canonical.href = new URL(pathname, siteOrigin).toString();
-  }, [location.pathname, location.search, siteOrigin]);
+    applySeoPage('current');
+  }, [location.pathname, location.search, applySeoPage]);
 
   return (
     <motion.main
@@ -115,10 +78,10 @@ export default function App({
 }) {
   const content = (
     <AuthProvider>
-      <SiteProvider initialData={initialSiteData}>
+      <SiteProvider initialData={initialSiteData} siteOrigin={siteOrigin}>
         <div className="min-h-screen flex flex-col bg-[#F4F5F7] text-[#141619]">
           <Header />
-          <AnimatedMain siteOrigin={siteOrigin} />
+          <AnimatedMain />
           <Footer />
           <WhatsAppButton />
         </div>

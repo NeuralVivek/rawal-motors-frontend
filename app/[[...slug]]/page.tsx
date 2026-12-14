@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import { ClientShell } from '../client-shell';
 import { getServerSiteData } from '../server-api';
 import {
   buildPageStructuredData,
   buildSiteStructuredData,
   getAbsoluteImageUrl,
+  getCanonicalUrl,
   getSeoRoute,
   getSiteOrigin,
   type SeoSearchParams,
@@ -45,6 +47,7 @@ async function getPageContext({ params, searchParams }: StorefrontPageProps) {
 
 export async function generateMetadata(props: StorefrontPageProps): Promise<Metadata> {
   const { route, siteData, siteOrigin } = await getPageContext(props);
+  const canonicalUrl = getCanonicalUrl(route, siteOrigin);
   const socialImage =
     route.canonicalPath === '/'
       ? getAbsoluteImageUrl(siteData.settings.heroImage, siteOrigin)
@@ -60,10 +63,7 @@ export async function generateMetadata(props: StorefrontPageProps): Promise<Meta
     title: route.title,
     description: route.description,
     keywords: route.keywords,
-    alternates:
-      siteOrigin && route.canonical
-        ? { canonical: new URL(route.canonicalPath, siteOrigin) }
-        : undefined,
+    alternates: canonicalUrl ? { canonical: canonicalUrl } : undefined,
     robots: { index: route.indexable, follow: true },
     openGraph: {
       siteName: 'Rawal Motor',
@@ -74,11 +74,7 @@ export async function generateMetadata(props: StorefrontPageProps): Promise<Meta
       ...(socialImage ? { images: [{ url: socialImage, alt: socialImageAlt }] } : {}),
     },
     twitter: {
-      card:
-        route.canonicalPath === '/scrap-car-buyers-near-me/' ||
-        route.canonicalPath === '/accident-car-scrap-buyers/'
-          ? 'summary'
-          : 'summary_large_image',
+      card: socialImage ? 'summary_large_image' : 'summary',
       title: route.title,
       description: route.description,
       ...(socialImage ? { images: [socialImage] } : {}),
@@ -88,11 +84,15 @@ export async function generateMetadata(props: StorefrontPageProps): Promise<Meta
 
 function JsonLd({ value }: { value: Record<string, unknown> }) {
   const serialized = JSON.stringify(value).replace(/</g, '\\u003c');
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serialized }} />;
+  return <script type="application/ld+json" data-site-seo="" dangerouslySetInnerHTML={{ __html: serialized }} />;
 }
 
 export default async function StorefrontPage(props: StorefrontPageProps) {
-  const { initialPath, siteData, route, siteOrigin } = await getPageContext(props);
+  const { path, initialPath, siteData, route, siteOrigin } = await getPageContext(props);
+
+  if (!route.canonical && path !== '/admin' && !path.startsWith('/admin/')) {
+    notFound();
+  }
 
   return (
     <>

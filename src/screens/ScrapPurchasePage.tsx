@@ -257,7 +257,7 @@ export function ScrapPurchasePage() {
         </div>
       </section>
 
-      <main>
+      <div>
         <section className="bg-white py-12">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#141619]">Estimated Car Scrap Value in Delhi</h2>
@@ -396,6 +396,14 @@ export function ScrapPurchasePage() {
             <p className="mt-3 text-sm leading-7 text-[#64705B]">
               These are areas for which Delhi vehicle owners may submit an enquiry. Availability of inspection or collection must be confirmed for the exact locality.
             </p>
+            <p className="mt-3 text-sm leading-7 text-[#64748B]">
+              Outside Delhi, see our{' '}
+              <Link to="/car-scrap-buyers-in-gurugram/" className="font-semibold text-[#C2410C] hover:underline">Gurugram car scrap enquiries</Link>
+              {' '}or contact our{' '}
+              <Link to="/scrap-car-buyers-near-me/" className="font-semibold text-[#C2410C] hover:underline">scrap car buyers near you</Link>
+              {' '}to check availability. For collision damage, see{' '}
+              <Link to="/accident-car-scrap-buyers/" className="font-semibold text-[#C2410C] hover:underline">accident car scrap buyers</Link>.
+            </p>
             <ul className="mt-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
               {['Rohini','Dwarka','Janakpuri','Pitampura','Paschim Vihar','Uttam Nagar','Karol Bagh','Lajpat Nagar','Saket','Vasant Kunj','Shahdara','Mayur Vihar'].map((area) => (
                 <li key={area} className="rounded-xl border border-black/7 bg-white px-4 py-3 text-sm font-semibold text-[#475569] flex items-center gap-2">
@@ -467,7 +475,7 @@ export function ScrapPurchasePage() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
     </div>
   );
 }

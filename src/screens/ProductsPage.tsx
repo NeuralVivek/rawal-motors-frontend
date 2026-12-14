@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { EnquiryModal } from '../components/EnquiryModal.tsx';
 import { ProductGrid } from '../components/ProductGrid.tsx';
 import { SearchBar } from '../components/SearchBar.tsx';
@@ -137,6 +137,24 @@ export function ProductsPage() {
           </div>
         </div>
       </div>
+
+      {categories.length > 0 && (
+        <nav aria-label="Browse spare parts categories" className="space-y-2">
+          <h2 className="text-sm font-semibold text-[#141619]">Browse by category</h2>
+          <ul className="flex flex-wrap gap-x-4 gap-y-2">
+            {categories.map((category) => (
+              <li key={category.id}>
+                <Link
+                  to={`/categories/${encodeURIComponent(category.slug)}`}
+                  className="text-sm text-[#C2410C] hover:underline"
+                >
+                  {category.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
 
       <ProductGrid
         products={products}
