@@ -21,9 +21,7 @@ export function Footer() {
   const { settings } = useSite();
   const location = useLocation();
   const imageFreePath = location.pathname.replace(/\/+$/, '');
-  const isImageFreeLanding =
-    imageFreePath === '/scrap-car-buyers-near-me' ||
-    imageFreePath === '/accident-car-scrap-buyers';
+  const isImageFreeLanding = imageFreePath === '/scrap-car-buyers-near-me';
   const instagramUrl = getSocialProfileHref(settings?.socialLinks.instagram, ['instagram.com']);
   const facebookUrl = getSocialProfileHref(settings?.socialLinks.facebook, ['facebook.com']);
   const youtubeUrl = getSocialProfileHref(settings?.socialLinks.youtube, ['youtube.com', 'youtu.be']);

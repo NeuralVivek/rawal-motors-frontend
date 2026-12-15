@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect } from 'react';
-import { MotionConfig, motion } from 'motion/react';
+import { useEffect, useRef } from 'react';
+import { MotionConfig, motion, useReducedMotion } from 'motion/react';
 import { BrowserRouter, MemoryRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { Footer } from './components/Footer.tsx';
 import { Header } from './components/Header.tsx';
@@ -27,6 +27,12 @@ import type { SiteBootstrapData } from './types/index.ts';
 function AnimatedMain() {
   const location = useLocation();
   const { applySeoPage } = useSite();
+  const hasMounted = useRef(false);
+  const shouldReduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    hasMounted.current = true;
+  }, []);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -39,8 +45,8 @@ function AnimatedMain() {
   return (
     <motion.main
       key={location.pathname}
-      initial={{ opacity: 0, y: 6 }}
-      animate={{ opacity: 1, y: 0 }}
+      initial={hasMounted.current && !shouldReduceMotion ? { y: 6 } : false}
+      animate={{ y: 0 }}
       transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
       className="flex-1"
     >

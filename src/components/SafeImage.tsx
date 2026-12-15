@@ -9,6 +9,10 @@ interface SafeImageProps {
   fallbackSrc?: string;
   eager?: boolean;
   priority?: boolean;
+  srcSet?: string;
+  sizes?: string;
+  width?: number;
+  height?: number;
 }
 
 export function SafeImage({
@@ -19,6 +23,10 @@ export function SafeImage({
   fallbackSrc,
   eager = false,
   priority = false,
+  srcSet,
+  sizes,
+  width,
+  height,
 }: SafeImageProps) {
   const [fallbackForSrc, setFallbackForSrc] = useState<string | null>(null);
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
@@ -50,7 +58,11 @@ export function SafeImage({
   return (
     <img
       src={safeSrc}
+      srcSet={!usingFallback ? srcSet : undefined}
+      sizes={!usingFallback ? sizes : undefined}
       alt={alt}
+      width={width}
+      height={height}
       referrerPolicy="no-referrer"
       onError={() => {
         if (!usingFallback && primarySrc && safeFallbackSrc && primarySrc !== safeFallbackSrc) {

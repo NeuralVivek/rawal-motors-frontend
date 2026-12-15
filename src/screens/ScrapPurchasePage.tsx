@@ -78,6 +78,17 @@ const faqs = [
   },
 ];
 
+const scrapImages = {
+  suv: '/src/assets/images/scrap_luxury_suv_1796144081930.webp',
+  sedan: '/src/assets/images/scrap_luxury_sedan_1796144080624.webp',
+  luxurySedan: '/src/assets/images/car_sell_luxury_sedan_1796128743693.webp',
+};
+
+function getResponsiveImageSrcSet(src: string): string {
+  const base = src.replace(/\.webp$/, '');
+  return `${base}-480.webp 480w, ${base}-768.webp 768w, ${src} 1200w`;
+}
+
 export function ScrapPurchasePage() {
   const { settings, applySeoPage } = useSite();
   const [registrationNumber, setRegistrationNumber] = useState('');
@@ -236,10 +247,12 @@ export function ScrapPurchasePage() {
             <div className="lg:col-span-5">
               <div className="relative">
                 <SafeImage
-                  src="/src/assets/images/scrap_luxury_suv_1796144081930.jpg"
+                  src={scrapImages.suv}
+                  srcSet={getResponsiveImageSrcSet(scrapImages.suv)}
+                  sizes="(max-width: 639px) calc(100vw - 32px), (max-width: 1023px) calc(100vw - 48px), (max-width: 1152px) calc(41.6667vw - 45px), 435px"
                   alt="Old vehicle prepared for professional scrap collection in Delhi"
-                  eager
-                  priority
+                  width={1200}
+                  height={896}
                   className="h-[390px] w-full rounded-3xl object-cover"
                 />
                 <div className="absolute bottom-4 left-4 right-4 rounded-2xl bg-white/95 px-4 py-3 shadow-xl flex items-center gap-3">
@@ -267,13 +280,21 @@ export function ScrapPurchasePage() {
             </p>
             <div className="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               {[
-                ['Small Cars & Hatchbacks', 'Older hatchbacks may contain reusable parts, while final value depends on weight and condition.', '/src/assets/images/scrap_luxury_sedan_1796144080624.jpg'],
-                ['Sedans & Mid-Size Cars', 'Sedan valuation considers body panels, usable assemblies and the completeness of the vehicle.', '/src/assets/images/car_sell_luxury_sedan_1796128743693.jpg'],
-                ['SUVs & MUVs', 'Vehicle size and weight can influence scrap metal quantity, along with component condition.', '/src/assets/images/scrap_luxury_suv_1796144081930.jpg'],
-                ['Luxury & Accidental Cars', 'Damaged luxury vehicles may have valuable reusable components in addition to recycled material.', '/src/assets/images/car_sell_luxury_sedan_1796128743693.jpg'],
+                ['Small Cars & Hatchbacks', 'Older hatchbacks may contain reusable parts, while final value depends on weight and condition.', scrapImages.sedan],
+                ['Sedans & Mid-Size Cars', 'Sedan valuation considers body panels, usable assemblies and the completeness of the vehicle.', scrapImages.luxurySedan],
+                ['SUVs & MUVs', 'Vehicle size and weight can influence scrap metal quantity, along with component condition.', scrapImages.suv],
+                ['Luxury & Accidental Cars', 'Damaged luxury vehicles may have valuable reusable components in addition to recycled material.', scrapImages.luxurySedan],
               ].map(([title, copy, image]) => (
                 <article key={title} className="overflow-hidden rounded-2xl border border-black/7 bg-[#F8F9FA]">
-                  <SafeImage src={image} alt={`${title} scrap valuation enquiry`} className="h-36 w-full object-cover" />
+                  <SafeImage
+                    src={image}
+                    srcSet={getResponsiveImageSrcSet(image)}
+                    sizes="(max-width: 639px) calc(100vw - 32px), (max-width: 1023px) calc((100vw - 64px) / 2), (max-width: 1152px) calc(25vw - 28px), 260px"
+                    width={1200}
+                    height={896}
+                    alt={`${title} scrap valuation enquiry`}
+                    className="h-36 w-full object-cover"
+                  />
                   <div className="p-4">
                     <h3 className="text-sm font-bold text-[#141619]">{title}</h3>
                     <p className="mt-2 text-xs leading-5 text-[#64748B]">{copy}</p>

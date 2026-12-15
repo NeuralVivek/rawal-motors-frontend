@@ -1,3 +1,7 @@
+export function normalizePathname(pathname: string): string {
+  return pathname.replace(/\/+$/, '') || '/';
+}
+
 export function isSafeMediaUrl(url?: string): string {
   if (!url) return '';
   const trimmed = url.trim();

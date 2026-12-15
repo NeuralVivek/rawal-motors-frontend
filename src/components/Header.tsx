@@ -3,6 +3,7 @@ import { Bell, ChevronDown, MapPin, Menu, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { Link, useLocation } from 'react-router-dom';
 import { useSite } from '../context/SiteContext.tsx';
+import { normalizePathname } from '../lib/utils.ts';
 import { SafeImage } from './SafeImage.tsx';
 
 const NAV_ITEMS = [
@@ -43,9 +44,7 @@ export function Header() {
 
   const brandName = settings?.brandName || 'Rawal Motor';
   const imageFreePath = location.pathname.replace(/\/+$/, '');
-  const isImageFreeLanding =
-    imageFreePath === '/scrap-car-buyers-near-me' ||
-    imageFreePath === '/accident-car-scrap-buyers';
+  const isImageFreeLanding = imageFreePath === '/scrap-car-buyers-near-me';
   const locations = settings?.locations?.length
     ? settings.locations
     : ['New Delhi, India', 'Mumbai, MH', 'Dubai, UAE'];
@@ -142,7 +141,7 @@ export function Header() {
 
           <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-[#475569]">
             {NAV_ITEMS.map((item) => {
-              const active = location.pathname === item.to;
+              const active = normalizePathname(location.pathname) === normalizePathname(item.to);
               return (
                 <Link
                   key={item.to}
